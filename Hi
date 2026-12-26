@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>BRIGHTMATH | Learn Smarter</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#080d1c;
+  color:#f5f7ff;
+  min-height:100vh;
+}
+header{
+  padding:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #202c45;
+}
+.logo{font-size:25px;font-weight:900;color:#60a5fa}
+.logo span{color:white}
+.tag{color:#9baac5;font-size:12px}
+main{max-width:850px;margin:auto;padding:22px}
+.welcome{margin:25px 0}
+.welcome h1{font-size:29px;margin-bottom:10px}
+.welcome p{color:#9baac5;line-height:1.6}
+.card{
+  background:linear-gradient(145deg,#14213b,#10182b);
+  border:1px solid #293957;
+  border-radius:17px;
+  padding:22px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-bottom:15px}
+label{display:block;margin:12px 0;color:#b8c5dc}
+select,input{
+  width:100%;
+  padding:14px;
+  background:#0a1224;
+  color:white;
+  border:1px solid #344867;
+  border-radius:10px;
+  font-size:16px;
+}
+button{
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:14px 18px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:14px;
+}
+button:hover{background:#3b82f6}
+.full{width:100%}
+.hidden{display:none}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.stat{
+  background:#101b30;
+  border:1px solid #293957;
+  padding:17px;
+  border-radius:13px;
+}
+.stat strong{font-size:24px;color:#60a5fa}
+.stat p{font-size:12px;color:#aab7cd;margin-top:7px}
+.menu{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.menu button{
+  margin:0;
+  min-height:75px;
+  background:#142440;
+  border:1px solid #304565;
+}
+.menu button:active{background:#2563eb}
+.progress{
+  height:9px;
+  background:#25344c;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+.progress div{
+  width:0%;
+  height:100%;
+  background:#38bdf8;
+}
+.question{
+  font-size:20px;
+  line-height:1.6;
+  margin:15px 0;
+}
+.option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#142440;
+  border:1px solid #344867;
+  margin:9px 0;
+}
+footer{
+  text-align:center;
+  padding:30px;
+  color:#8292ad;
+  font-size:12px;
+}
+@media(max-width:380px){
+  .grid,.menu{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BRIGHT<span>MATH</span></div>
+  <div class="tag">LEARN SMARTER</div>
+</header>
+
+<main>
+
+<section id="welcome">
+  <div class="welcome">
+    <h1>Welcome to BRIGHTMATH 🚀</h1>
+    <p>Understand Mathematics. Think Smarter. Achieve More.</p>
+  </div>
+
+  <div class="card">
+    <h2>🎓 Start Your Learning Journey</h2>
+    <p style="color:#aab7cd;line-height:1.6">
+      Select your school grade to receive mathematics
+      learning activities suitable for your level.
+    </p>
+
+    <label for="grade">Choose your grade</label>
+    <select id="grade">
+      <option value="">Select your grade</option>
+    </select>
+
+    <button class="full" onclick="startLearning()">
+      Enter BRIGHTMATH →
+    </button>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="welcome">
+    <h1 id="greeting">Your Dashboard</h1>
+    <p>Your personal mathematics learning space.</p>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      <strong id="gradeDisplay">Grade 9</strong>
+      <p>YOUR SELECTED GRADE</p>
+    </div>
+    <div class="stat">
+      <strong id="score">0</strong>
+      <p>QUESTIONS CORRECT</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>📊 My Learning Progress</h2>
+    <p style="color:#aab7cd">Practice questions to build your progress.</p>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+    <p id="progressText" style="margin-top:10px;color:#aab7cd">
+      0% completed
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>📚 Learning Center</h2>
+    <div class="menu">
+      <button onclick="showSection('lessons')">📖 My Lessons</button>
+      <button onclick="showSection('practice')">✏️ Practice</button>
+      <button onclick="showSection('tutor')">🤖 AI Tutor</button>
+      <button onclick="showSection('exams')">📝 Examinations</button>
+      <button onclick="showSection('performance')">📊 Performance</button>
+      <button onclick="showSection('profile')">👤 My Profile</button>
+    </div>
+  </div>
+
+</section>
+
+<section id="lessons" class="card hidden">
+  <h2>📖 Mathematics Lessons</h2>
+  <p id="lessonGrade"></p>
+  <div id="lessonList"></div>
+  <button onclick="back()">← Dashboard</button>
+</section>
+
+<section id="practice" class="card hidden">
+  <h2>✏️ Mathematics Practice</h2>
+  <p>Test your mathematical understanding.</p>
+  <div class="question" id="question"></div>
+  <div id="options"></div>
+  <p id="feedback" style="margin-top:15px"></p>
+  <button onclick="nextQuestion()">Next Question →</button>
+  <button onclick="back()" style="background:#344867">Dashboard</button>
+</section>
+
+<section id="tutor" class="card hidden">
+  <h2>🤖 BRIGHTMATH AI Tutor</h2>
+  <p style="color:#aab7cd;line-height:1.6">
+    Your intelligent mathematics learning assistant.
+  </p>
+  <p style="margin-top:15px">
+    AI tutoring will be connected in a future development stage.
+    For now, explore the lessons and practice center.
+  </p>
+  <button onclick="back()">← Dashboard</button>
+</section>
+
+<section id="exams" class="card hidden">
+  <h2>📝 Examinations</h2>
+  <p>Exam mode is coming in our next development stage.</p>
+  <button onclick="back()">← Dashboard</button>
+</section>
+
+<section id="performance" class="card hidden">
+  <h2>📊 My Performance</h2>
+  <p id="performanceText"></p>
+  <button onclick="back()">← Dashboard</button>
+</section>
+
+<section id="profile" class="card hidden">
+  <h2>👤 Student Profile</h2>
+  <p id="profileText"></p>
+  <button onclick="changeGrade()">Change Grade</button>
+  <button onclick="back()" style="background:#344867">Dashboard</button>
+</section>
+
+</main>
+
+<footer>
+  BRIGHTMATH © 2026<br>
+  Understand Mathematics. Think Smarter.
+</footer>
+
+<script>
+let selectedGrade = 0;
+let correctAnswers = 0;
+let questionNumber = 0;
+
+const gradeSelect = document.getElementById("grade");
+
+for(let i=1;i<=12;i++){
+  let option=document.createElement("option");
+  option.value=i;
+  option.textContent="Grade "+i;
+  gradeSelect.appendChild(option);
+}
+
+const questions=[
+ {q:"What is 5 × 6?",a:["11","30","25","35"],correct:1},
+ {q:"What is 144 ÷ 12?",a:["10","11","12","14"],correct:2},
+ {q:"What is 3² + 4²?",a:["12","25","49","16"],correct:1},
+ {q:"What is √81?",a:["7","8","9","10"],correct:2},
+ {q:"What is 25% of 200?",a:["25","40","50","75"],correct:2}
+];
+
+function hideAll(){
+  document.querySelectorAll("main section").forEach(s=>{
+    s.classList.add("hidden");
+  });
+}
+
+function startLearning(){
+  selectedGrade=Number(gradeSelect.value);
+
+  if(!selectedGrade){
+    alert("Please select your grade first!");
+    return;
+  }
+
+  hideAll();
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("greeting").textContent=
+    "Welcome, Grade "+selectedGrade+" Student!";
+  document.getElementById("gradeDisplay").textContent=
+    "Grade "+selectedGrade;
+
+  updateProgress();
+}
+
+function showSection(name){
+  hideAll();
+  document.getElementById(name).classList.remove("hidden");
+
+  if(name==="lessons"){
+    document.getElementById("lessonGrade").textContent=
+      "Your selected grade: "+selectedGrade;
+    document.getElementById("lessonList").innerHTML=
+      "<p style='margin-top:15px;line-height:2'>"+
+      "• Number systems<br>"+
+      "• Algebra<br>"+
+      "• Geometry<br>"+
+      "• Fractions and decimals<br>"+
+      "• Mathematical reasoning<br>"+
+      "• Statistics</p>"+
+      "<p style='margin-top:12px;color:#aab7cd'>"+
+      "These are demonstration topics, not yet verified against the official curriculum for your grade.</p>";
+  }
+
+  if(name==="practice"){
+    questionNumber=0;
+    loadQuestion();
+  }
+
+  if(name==="performance"){
+    document.getElementById("performanceText").textContent=
+      "Correct answers: "+correctAnswers;
+  }
+
+  if(name==="profile"){
+    document.getElementById("profileText").textContent=
+      "Selected learning grade: "+selectedGrade;
+  }
+}
+
+function loadQuestion(){
+  let q=questions[questionNumber%questions.length];
+  document.getElementById("question").textContent=q.q;
+  document.getElementById("feedback").textContent="";
+  let area=document.getElementById("options");
+  area.innerHTML="";
+
+  q.a.forEach((answer,index)=>{
+    let button=document.createElement("button");
+    button.className="option";
+    button.textContent=answer;
+    button.onclick=()=>checkAnswer(index,q.correct);
+    area.appendChild(button);
+  });
+}
+
+function checkAnswer(choice,correct){
+  let buttons=document.querySelectorAll(".option");
+  buttons.forEach(b=>b.disabled=true);
+
+  if(choice===correct){
+    correctAnswers++;
+    document.getElementById("feedback").textContent=
+      "Correct! Excellent work! 🎉";
+  }else{
+    document.getElementById("feedback").textContent=
+      "Not quite. Review the question and try the next one.";
+  }
+
+  document.getElementById("score").textContent=correctAnswers;
+  updateProgress();
+}
+
+function nextQuestion(){
+  questionNumber++;
+  loadQuestion();
+}
+
+function updateProgress(){
+  let percent=Math.min(correctAnswers*10,100);
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("progressText").textContent=
+    percent+"% practice progress (demo)";
+}
+
+function back(){
+  hideAll();
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+
+function changeGrade(){
+  hideAll();
+  document.getElementById("welcome").classList.remove("hidden");
+  gradeSelect.value="";
+}
+</script>
+
+</body>
+</html>
